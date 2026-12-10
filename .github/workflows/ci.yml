@@ -3,8 +3,16 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: &ci-paths-ignore
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - ".claude/**"
+      - ".mcp.json"
+      - ".github/workflows/guides.yml"
+      - ".github/workflows/cc-notes.yml"
   pull_request:
     branches: [main]
+    paths-ignore: *ci-paths-ignore
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
